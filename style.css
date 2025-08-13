@@ -1,0 +1,123 @@
+/* Page baseline */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0f1115;
+  color: #e8e8e8;
+}
+
+/* HUD */
+#hud {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: rgba(20, 22, 28, 0.8);
+  border: 1px solid #2b2f3a;
+  border-radius: 12px;
+  padding: 8px 12px;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+.hud-item { min-width: 110px; text-align: center; }
+#pauseBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  background: #3a4156;
+  color: #fff;
+  cursor: pointer;
+}
+#pauseBtn[aria-pressed="true"] { background: #6b7280; }
+
+/* Game container */
+#game {
+  position: relative;
+  width: 400px;
+  height: 600px;
+  margin: 80px auto 40px;
+  background: #171a22;
+  overflow: hidden;
+  border: 2px solid #2b2f3a;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Player */
+#player {
+  position: absolute;
+  bottom: 10px;
+  left: 180px; /* updated live by JS */
+  width: 40px;
+  height: 40px;
+  background: #45ff72;
+  border-radius: 6px;
+  outline: 0;
+  transition: box-shadow 120ms ease;
+}
+
+/* Visual when Shield power-up is active */
+#player.shielded {
+  box-shadow: 0 0 0 3px rgba(69,255,114,0.45), 0 0 18px rgba(69,255,114,0.35);
+}
+
+/* Falling blocks */
+.block {
+  position: absolute;
+  top: -40px;
+  width: 40px;
+  height: 40px;
+  background: #ff3b59;
+  border-radius: 4px;
+}
+
+/* Power-ups */
+.powerup {
+  position: absolute;
+  top: -32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  user-select: none;
+}
+.powerup[data-type="slow"]   { background: #3b82f6; } /* Slow Time */
+.powerup[data-type="shield"] { background: #f59e0b; } /* Shield    */
+
+/* Overlay */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 20;
+}
+.hidden { display: none !important; }
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+#overlay button, #overlay .overlay-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #45ff72;
+  color: #0f1115;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tip { opacity: 0.8; font-size: 12px; }

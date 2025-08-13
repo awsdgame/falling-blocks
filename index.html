@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Falling Blocks Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Heads-up display (score, best, controls) -->
+  <div id="hud" aria-live="polite">
+    <div class="hud-item"><strong>Score:</strong> <span id="score">0</span></div>
+    <div class="hud-item"><strong>Best:</strong> <span id="best">0</span></div>
+    <button id="pauseBtn" aria-pressed="false" aria-label="Pause game">Pause</button>
+  </div>
+
+  <!-- Game area -->
+  <div id="game" role="application" aria-label="Falling blocks survival game">
+    <div id="player" aria-label="Player" tabindex="0"></div>
+  </div>
+
+  <!-- Overlay for game over / paused -->
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <h1 id="overlayTitle">Game Over</h1>
+    <p id="finalScore">Score: 0</p>
+    <p id="finalBest">Best: 0</p>
+    <div class="overlay-actions">
+      <button id="restartBtn">Restart</button>
+      <button id="resumeBtn" class="hidden">Resume</button>
+    </div>
+    <small class="tip">Controls: ← → to move, P to pause</small>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
